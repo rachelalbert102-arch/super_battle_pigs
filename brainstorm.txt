@@ -1,0 +1,87 @@
+# Battle Pigs - Brainstorming Side Panels
+
+Since we have space on either side of the 10x10 grid, we can utilize it to make the game feel more immersive for both players. 
+
+## Idea 1: Fleet Status / Health Bars
+- **Left Side (Player 1):** A vertical list of "Pigs" (ships) with health bars.
+- **Right Side (Player 2):** Same for Player 2.
+- **Visuals:** Use cute pig icons or ASCII-style silhouettes that turn red/dim when hit.
+
+## Idea 2: Action Log / Intel Feed
+- **Left Side:** A "Mission Log" that scrolls with past moves (e.g., "A5: SPLASH!", "B3: DIRECT HIT!").
+- **Right Side:** "Intelligence Report" showing how many enemy pigs are left undiscovered.
+
+## Idea 3: Power-up / Ability Slots
+- If the game has abilities (e.g., "Super Squeal" or "Mud Bomb"), we can have circular slots on the sides that glow when ready.
+- **Left:** P1 Abilities.
+- **Right:** P2 Abilities.
+
+## Idea 4: Player Avatars & Custom Names
+- Large "Dorky" profile cards for each player.
+- **Left:** Player 1 (Blue themed).
+- **Right:** Player 2 (Rose/Red themed).
+- Includes "Rank" (e.g., "Private Pork" to "General Grunt").
+
+## Idea 5: Tactical Mini-map
+- A tiny silhouette of the 10x10 grid showing a bird's-eye view of where hits have landed.
+
+---
+Decision for Next Iteration:
+- Let's go with **Player Avatars + Fleet Status** to fill the vertical space effectively and make it feel like a competitive dashboard.
+
+---
+
+# Pig Object Mechanics (v1.0)
+
+## Attributes
+- **Health**: 5 (Max)
+- **Direction**: North, South, East, West (Randomized on spawn)
+- **Position**: (x, y) coordinates on the 10x10 grid.
+- **Icon**: Linked to Player Avatar (🐷/🐽).
+
+## Action Functions (User Controls)
+1. **Forward**: Moves the pig 1 space in its current direction.
+2. **Turn Right**: Rotates the pig 90 degrees clockwise.
+3. **Turn Left**: Rotates the pig 90 degrees counter-clockwise.
+4. **Fire Laser**: Damages any pig in the row/column directly in front (infinite range). Damage: 1.
+5. **Punch**: Damages pigs in a 3-square line perpendicular to the direction, 1 square in front. Damage: 1.
+6. **Repair**: Heals 1 HP (Max 5). Wastes turn if at full health.
+
+## Action Tokens (Input)
+- **F**: Forward
+- **TR**: Turn Right
+- **TL**: Turn Left
+- **FL**: Fire Laser
+- **P**: Punch
+- **R**: Repair
+
+## Internal Functions (Backend/Engine)
+7. **Create**: Spawns 2 pigs at random locations/directions.
+8. **Death**: Triggers when health reaches 0. Removes pig and leaves "Bacon" on the grid.
+
+---
+
+# Game Logic & Flow (v1.0)
+
+## The Round System
+1. **Move Input Phase**:
+   - Each player secretly inputs a sequence of **5 moves** (Tokens: F, TR, TL, FL, P, R).
+   - Once both have submitted, the Simulation Phase begins.
+2. **Simulation Phase**:
+   - The game executes the moves **simultaneously** for both pigs.
+   - Sequence: [P1 Move 1 & P2 Move 1] -> [P1 Move 2 & P2 Move 2] -> ...
+   - A short pause occurs between each move pair to allow players to follow the action.
+3. **Round Cleanup**:
+   - Increment the **Round Counter**.
+   - Reset inputs for the next round.
+
+## UI Enhancements
+- **Round Counter**: Displayed at the very top of the screen.
+- **Health Tracking**: Real-time health bars or numeric values on the Player Cards.
+
+---
+
+# Architectural Plan
+- Logic will be stored in `pigs.js`.
+- A new `engine.js` will manage the round simulation, sequencing, and move validation.
+- The `game_board.php` will be updated to include the Counter and Health displays.
